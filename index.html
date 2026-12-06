@@ -1,0 +1,882 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reachway — Yapay zekâ ile çalışan B2B satış platformu</title>
+<meta name="description" content="Kime satmak istediğinizi yazın: platform hedef pazarınızdaki şirketleri ve karar vericileri bulur, iletişim bilgilerini doğrular, kişiye özel mesajı hazırlar. Cevaplar tek gelen kutusunda, toplantılar takviminizde.">
+<meta property="og:title" content="Reachway — Bir sonraki müşteriniz bu listede">
+<meta property="og:description" content="Yapay zekâ ile çalışan B2B satış platformu: bul, zenginleştir, ulaş, cevapları yönet. İstediğiniz dilde kampanya, Türkçe dahil.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0D1117">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%234B3BFF'/%3E%3Ccircle cx='14' cy='14' r='6' fill='none' stroke='%23fff' stroke-width='2.6'/%3E%3Cpath d='m19 19 5 5' stroke='%23C8F25A' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#FFFFFF; --canvas:#F5F6F8; --ink:#0D1117; --ink-2:#4A5363; --ink-3:#7A8394;
+  --line:#E4E7EC; --line-2:#D3D8E0;
+  --brand:#4B3BFF; --brand-dark:#3626E0; --brand-soft:#EEECFF;
+  --signal:#C8F25A; --signal-ink:#3B5200;
+  --dark:#0D1117; --dark-2:#161C26; --dark-3:#222A37; --dark-text:#A9B2C1;
+  --ok:#0F7B4B; --ok-soft:#E3F6EC; --warn:#9A5B00; --warn-soft:#FFF2DC; --no:#A1271B; --no-soft:#FDECEA;
+  --r:18px; --r-sm:10px;
+  --mono:'Geist Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:'Geist',system-ui,-apple-system,sans-serif;font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+h1,h2,h3{margin:0;font-weight:600;letter-spacing:-0.03em;line-height:1.08}
+p{margin:0}
+ul,ol{margin:0;padding:0;list-style:none}
+a{color:var(--brand)}a:hover{color:var(--brand-dark)}
+:focus-visible{outline:2px solid var(--brand);outline-offset:3px;border-radius:4px}
+button,input,textarea{font:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 20px;border-radius:999px;font-weight:600;font-size:16px;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+.btn-brand{background:var(--brand);color:#fff}.btn-brand:hover{background:var(--brand-dark);color:#fff}
+.btn-ink{background:var(--ink);color:#fff}.btn-ink:hover{background:#000;color:#fff}
+.btn-line{background:var(--paper);border-color:var(--line-2);color:var(--ink)}.btn-line:hover{border-color:var(--ink);color:var(--ink)}
+.btn-light{background:#fff;color:var(--ink)}.btn-light:hover{background:#E8EAEE;color:var(--ink)}
+
+/* ---------- header ---------- */
+header{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.86);backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line)}
+nav{max-width:1200px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-weight:700;font-size:19px;letter-spacing:-0.02em}
+.brand:hover{color:var(--ink)}
+.logo{width:30px;height:30px;border-radius:9px;background:var(--brand);display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+.nav-links{display:flex;gap:4px}
+.nav-links a{padding:8px 12px;border-radius:999px;color:var(--ink-2);text-decoration:none;font-size:15px;font-weight:500}
+.nav-links a:hover{background:var(--canvas);color:var(--ink)}
+.nav-right{display:flex;align-items:center;gap:10px}
+.lang{display:flex;padding:3px;border:1px solid var(--line);border-radius:999px}
+.lang button{min-height:34px;min-width:42px;border:0;border-radius:999px;background:transparent;color:var(--ink-2);font-size:13px;font-weight:600;cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.nav-cta{min-height:40px;padding:0 16px;font-size:15px}
+
+/* ---------- hero ---------- */
+.hero{padding:72px 0 0;text-align:center;background:linear-gradient(var(--paper),var(--paper) 55%,var(--canvas) 55%)}
+.hero h1{font-size:clamp(42px,6.4vw,84px);font-weight:600;letter-spacing:-0.045em;line-height:1;max-width:14ch;margin:0 auto}
+.hero .sub{max-width:660px;margin:24px auto 0;font-size:19px;color:var(--ink-2)}
+.hero .ctas{margin-top:32px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.hero .fine{margin-top:16px;font-size:14px;color:var(--ink-3)}
+
+/* app window */
+.app{margin:56px auto 0;max-width:1080px;background:var(--paper);border:1px solid var(--line-2);border-radius:20px;box-shadow:0 1px 0 rgba(13,17,23,.04),0 40px 80px -30px rgba(13,17,23,.28);overflow:hidden;text-align:left;display:grid;grid-template-columns:200px minmax(0,1fr)}
+.side{background:var(--dark);color:var(--dark-text);padding:16px 12px;display:flex;flex-direction:column;gap:4px;font-size:14px}
+.side .ws{display:flex;align-items:center;gap:8px;color:#fff;font-weight:600;padding:6px 8px 14px}
+.side .ws .logo{width:22px;height:22px;border-radius:7px}
+.side .it{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px}
+.side .it.on{background:var(--dark-3);color:#fff}
+.side .it svg{flex-shrink:0;opacity:.85}
+.side .credits{margin-top:auto;padding:10px;border-radius:10px;background:var(--dark-2);font-size:12px}
+.side .credits b{display:block;color:#fff;font-size:13px}
+.main{padding:20px 22px 22px;min-width:0}
+.prompt{display:flex;align-items:center;gap:12px;border:1px solid var(--line-2);border-radius:14px;padding:12px 14px;background:var(--paper);box-shadow:0 0 0 4px var(--brand-soft)}
+.prompt .spark{width:30px;height:30px;border-radius:8px;background:var(--brand);display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+.prompt .txt{flex:1;min-width:0;font-size:15px;color:var(--ink);min-height:1.55em}
+.prompt .caret{display:inline-block;width:2px;height:1.1em;background:var(--brand);vertical-align:-3px;margin-left:1px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.prompt .go{min-height:34px;padding:0 12px;border-radius:8px;background:var(--ink);color:#fff;font-size:13px;font-weight:600;display:inline-flex;align-items:center;flex-shrink:0}
+.meta-row{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:16px 2px 10px;font-size:13px;color:var(--ink-3)}
+.meta-row b{color:var(--ink);font-weight:600}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:500;background:var(--canvas);color:var(--ink-2);border:1px solid var(--line);white-space:nowrap}
+.chip.brand{background:var(--brand-soft);border-color:#DCD8FF;color:var(--brand-dark)}
+.chip.sig{background:var(--signal);border-color:var(--signal);color:var(--signal-ink)}
+.tbl-wrap{border:1px solid var(--line);border-radius:12px;overflow-x:auto}
+table.grid{width:100%;border-collapse:collapse;font-size:13px}
+.grid th{text-align:left;font-weight:500;color:var(--ink-3);background:var(--canvas);padding:9px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+.grid td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:middle;white-space:nowrap}
+.grid tr:last-child td{border-bottom:0}
+.person{display:flex;align-items:center;gap:10px}
+.av{width:28px;height:28px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;flex-shrink:0}
+.person b{display:block;font-weight:600;font-size:13px}
+.person span{color:var(--ink-3);font-size:12px}
+.mono{font-family:var(--mono);font-size:12px}
+.score{display:inline-flex;align-items:center;padding:3px 8px;border-radius:6px;font-size:12px;font-weight:600}
+.score.h{background:var(--ok-soft);color:var(--ok)}
+.score.m{background:var(--warn-soft);color:var(--warn)}
+.finding{color:var(--ink-3)}
+.finding .dots::after{content:"…"}
+.ver{display:inline-flex;align-items:center;gap:6px;color:var(--ok)}
+.row-in{animation:rowin .35s ease-out both}
+@keyframes rowin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.row-in{animation:none}.prompt .caret{animation:none}}
+
+.modules{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:28px 0 72px}
+.modules a{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;background:var(--paper);border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:15px;font-weight:500}
+.modules a:hover{border-color:var(--ink)}
+.modules a span{color:var(--ink-3);font-size:13px}
+
+/* ---------- feature sections ---------- */
+.feat{padding:112px 0}
+.feat + .feat{padding-top:0}
+.feat .wrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:72px;align-items:center}
+.feat.flip .wrap{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}
+.feat.flip .copy{order:2}
+.step{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--brand)}
+.step i{font-style:normal;width:24px;height:24px;border-radius:7px;background:var(--brand-soft);display:inline-flex;align-items:center;justify-content:center;font-size:12px}
+.copy h2{font-size:clamp(32px,3.8vw,48px);margin-top:14px}
+.copy .lead{margin-top:18px;font-size:18px;color:var(--ink-2)}
+.points{margin-top:28px;display:flex;flex-direction:column}
+.points li{padding:16px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px}
+.points li:last-child{border-bottom:1px solid var(--line)}
+.points svg{margin-top:2px}
+.points b{display:block;font-weight:600;font-size:16px}
+.points span{font-size:15px;color:var(--ink-2)}
+
+.panel{background:var(--canvas);border-radius:24px;padding:28px;position:relative}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 40px -24px rgba(13,17,23,.25)}
+
+/* find mock */
+.chat{padding:18px;display:flex;flex-direction:column;gap:12px}
+.bubble{max-width:88%;padding:12px 14px;border-radius:14px;font-size:14px}
+.bubble.u{align-self:flex-end;background:var(--ink);color:#fff;border-bottom-right-radius:4px}
+.bubble.a{align-self:flex-start;background:var(--canvas);color:var(--ink);border-bottom-left-radius:4px}
+.bubble.a b{font-weight:600}
+.sigcard{margin-top:16px;padding:16px 18px}
+.sigcard .hd{font-size:13px;color:var(--ink-3);margin-bottom:10px}
+.sigrow{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:14px}
+.sigrow:first-of-type{border-top:0}
+.sigrow .co{font-weight:600}
+.sigrow .co span{display:block;font-weight:400;font-size:12px;color:var(--ink-3)}
+
+/* enrich mock */
+.prof{padding:20px}
+.prof-top{display:flex;gap:14px;align-items:center}
+.prof-top .av{width:46px;height:46px;font-size:15px}
+.prof-top b{display:block;font-size:17px}
+.prof-top span{font-size:13px;color:var(--ink-3)}
+.prof-top .score{margin-left:auto}
+.kv{margin-top:16px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px;font-size:14px}
+.kv dt{color:var(--ink-3)}
+.kv dd{margin:0;display:flex;align-items:center;gap:8px;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.research{margin-top:16px;padding:14px 16px;border-radius:12px;background:var(--brand-soft)}
+.research .hd{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--brand-dark)}
+.research ul{margin-top:8px;display:flex;flex-direction:column;gap:6px}
+.research li{font-size:14px;color:var(--ink);padding-left:14px;position:relative}
+.research li::before{content:"";position:absolute;left:0;top:.6em;width:5px;height:5px;border-radius:50%;background:var(--brand)}
+.research small{display:block;margin-top:8px;font-size:12px;color:var(--ink-3)}
+.waterfall{margin-top:14px;padding:14px 18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--ink-3)}
+.waterfall .src{padding:4px 8px;border-radius:6px;border:1px solid var(--line);background:var(--canvas)}
+.waterfall .src.hit{background:var(--ok-soft);border-color:#BFE7D0;color:var(--ok);font-weight:600}
+
+/* engage mock */
+.seq{padding:18px;display:flex;flex-direction:column}
+.sq{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;position:relative}
+.sq + .sq::before{content:"";position:absolute;left:16px;top:-6px;height:12px;width:2px;background:var(--line-2)}
+.sq .ic{width:34px;height:34px;border-radius:9px;display:inline-flex;align-items:center;justify-content:center}
+.sq .ic.li{background:#E8F1FB}.sq .ic.em{background:var(--brand-soft)}.sq .ic.wt{background:var(--canvas)}.sq .ic.if{background:var(--warn-soft)}
+.sq b{font-size:14px;font-weight:600;display:block}
+.sq span{font-size:12px;color:var(--ink-3)}
+.sq .day{font-size:12px;color:var(--ink-3);font-family:var(--mono)}
+.msg{margin-top:16px;padding:16px 18px}
+.msg .hd{display:flex;justify-content:space-between;gap:10px;font-size:12px;color:var(--ink-3);margin-bottom:10px}
+.msg .hd .chip{font-size:11px}
+.msg p{font-size:14px;color:var(--ink)}
+.msg p + p{margin-top:8px}
+.msg .var{background:var(--brand-soft);color:var(--brand-dark);border-radius:4px;padding:0 3px}
+
+/* inbox mock */
+.inbox{display:grid;grid-template-columns:215px minmax(0,1fr);overflow:hidden}
+.tags{border-right:1px solid var(--line);padding:14px;display:flex;flex-direction:column;gap:2px;font-size:13px}
+.tags .t{display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border-radius:8px;color:var(--ink-2)}
+.tags .t.on{background:var(--canvas);color:var(--ink);font-weight:600}
+.tags .t i{font-style:normal;font-family:var(--mono);font-size:12px;color:var(--ink-3)}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:8px}
+.thread{padding:16px 18px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.thread .from{display:flex;align-items:center;gap:10px;font-size:13px}
+.thread .from b{font-weight:600}
+.thread .from .chip{margin-left:auto}
+.thread .q{font-size:14px;padding:12px 14px;border-radius:12px;background:var(--canvas)}
+.draft{border:1px dashed #BDB5FF;border-radius:12px;padding:12px 14px;font-size:14px;background:#FBFAFF}
+.draft .hd{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;color:var(--brand-dark);margin-bottom:6px}
+.draft .acts{display:flex;gap:8px;margin-top:10px}
+.mini{min-height:30px;padding:0 12px;border-radius:8px;font-size:12px;font-weight:600;display:inline-flex;align-items:center;border:1px solid var(--line-2);background:#fff;color:var(--ink)}
+.mini.dark{background:var(--ink);color:#fff;border-color:var(--ink)}
+.slack{position:absolute;right:-14px;bottom:-22px;width:280px;padding:12px 14px;font-size:13px;display:flex;gap:10px}
+.slack .sq2{width:28px;height:28px;border-radius:7px;background:var(--brand);flex-shrink:0;display:inline-flex;align-items:center;justify-content:center}
+.slack b{display:block;font-size:13px}
+.slack span{color:var(--ink-2)}
+
+/* ---------- results ---------- */
+.results{background:var(--dark);color:#fff;padding:112px 0}
+.results h2{font-size:clamp(32px,3.8vw,48px);max-width:16ch}
+.results .lead{margin-top:16px;font-size:18px;color:var(--dark-text);max-width:560px}
+.stats{margin-top:56px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--dark-3)}
+.stat{padding:32px 32px 0 0}
+.stat + .stat{padding-left:32px;border-left:1px solid var(--dark-3)}
+.stat .big{font-size:clamp(48px,6vw,76px);font-weight:600;letter-spacing:-0.04em;line-height:1}
+.stat .big em{font-style:normal;color:var(--signal)}
+.stat .was{margin-top:10px;font-size:15px;color:var(--dark-text)}
+.stat p{margin-top:14px;font-size:16px;color:#E7EAF0;max-width:30ch}
+.results .src{margin-top:40px;font-size:14px;color:var(--dark-text)}
+
+/* ---------- two ways ---------- */
+.ways-sec{padding:112px 0;background:var(--canvas)}
+.ways-sec .head{max-width:720px}
+.ways-sec h2{font-size:clamp(32px,3.8vw,48px)}
+.ways-sec .lead{margin-top:16px;font-size:18px;color:var(--ink-2)}
+.ways{margin-top:48px;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.way{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:32px;display:flex;flex-direction:column;gap:16px}
+.way .tag{align-self:flex-start}
+.way h3{font-size:26px;line-height:1.15}
+.way > p{font-size:16px;color:var(--ink-2)}
+.way ul{display:flex;flex-direction:column;gap:10px;margin-top:4px}
+.way li{display:flex;gap:10px;font-size:15px;color:var(--ink-2)}
+.way li svg{flex-shrink:0;margin-top:3px}
+.way .btn{margin-top:auto;align-self:flex-start}
+.way.dark{background:var(--ink);border-color:var(--ink);color:#fff}
+.way.dark > p,.way.dark li{color:var(--dark-text)}
+
+/* ---------- trust ---------- */
+.trust{padding:112px 0}
+.trust .wrap{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.tcard{border:1px solid var(--line);border-radius:var(--r);padding:32px;display:flex;flex-direction:column;gap:14px}
+.tcard h3{font-size:26px}
+.tcard p{font-size:16px;color:var(--ink-2)}
+.logos{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.logos span{padding:10px 14px;border-radius:10px;background:var(--canvas);font-weight:600;font-size:15px}
+.badges{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
+.badge{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:12px;background:var(--canvas);font-weight:600}
+.badge span{display:block;font-weight:400;font-size:13px;color:var(--ink-3)}
+
+/* ---------- closing ---------- */
+.ask{background:var(--brand);color:#fff;padding:120px 0;text-align:center}
+.ask h2{font-size:clamp(40px,6vw,76px);letter-spacing:-0.045em;line-height:1}
+.ask .lead{margin:20px auto 0;max-width:560px;font-size:18px;color:#DCD8FF}
+.askbox{margin:40px auto 0;max-width:720px;display:flex;gap:8px;padding:8px;background:#fff;border-radius:999px;box-shadow:0 30px 60px -30px rgba(0,0,0,.45)}
+.askbox label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.askbox input{flex:1;min-width:0;border:0;outline:0;padding:0 18px;font-size:16px;color:var(--ink);background:transparent;min-height:48px;border-radius:999px}
+.askbox input:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.ask .ex{margin-top:18px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.ask .ex button{border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;padding:8px 14px;border-radius:999px;font-size:14px;cursor:pointer;min-height:40px}
+.ask .ex button:hover{background:rgba(255,255,255,.12)}
+
+form.askbox{flex-direction:row;padding:8px;border:0;border-radius:999px;gap:8px;background:#fff}
+form.askbox button[type=submit]{background:var(--ink);border-radius:999px;padding:0 22px;flex-shrink:0}
+form.askbox button[type=submit]:hover{background:#000}
+/* ---------- faq ---------- */
+.faq{padding:112px 0}
+.faq .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:64px;align-items:start}
+.faq h2{font-size:clamp(32px,3.8vw,48px)}
+.faq .lead{margin-top:16px;font-size:17px;color:var(--ink-2)}
+details{border-bottom:1px solid var(--line)}
+details:first-child{border-top:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;padding:20px 0;font-weight:600;font-size:17px;display:flex;justify-content:space-between;gap:16px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary .pm{width:28px;height:28px;border-radius:50%;background:var(--canvas);display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;transition:transform .2s}
+details[open] summary .pm{transform:rotate(45deg)}
+details p{padding:0 0 22px;color:var(--ink-2);font-size:16px;max-width:62ch}
+
+/* ---------- contact ---------- */
+.contact{padding:0 0 112px}
+.contact .box{background:var(--canvas);border-radius:28px;padding:56px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px}
+.contact h2{font-size:clamp(30px,3.4vw,42px)}
+.contact .lead{margin-top:16px;font-size:17px;color:var(--ink-2)}
+.contact .alt{margin-top:28px;display:flex;flex-direction:column;gap:6px;font-size:15px;color:var(--ink-2)}
+form{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:14px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field > label,.field legend{font-size:14px;font-weight:500;color:var(--ink-2)}
+.field input[type=text],.field input[type=email],.field textarea{min-height:46px;padding:10px 14px;border:1px solid var(--line-2);border-radius:10px;background:var(--paper);color:var(--ink);font-size:16px}
+.field textarea{resize:vertical;min-height:96px}
+fieldset.field{border:0;padding:0;margin:0}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.seg label{position:relative}
+.seg input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.seg span{display:flex;align-items:center;justify-content:center;text-align:center;min-height:44px;padding:6px 8px;border:1px solid var(--line-2);border-radius:10px;font-size:14px;font-weight:500;color:var(--ink-2)}
+.seg input:checked + span{border-color:var(--ink);background:var(--ink);color:#fff}
+.seg input:focus-visible + span{outline:2px solid var(--brand);outline-offset:2px}
+form button[type=submit]{min-height:50px;border:0;border-radius:999px;background:var(--brand);color:#fff;font-weight:600;font-size:16px;cursor:pointer}
+form button[type=submit]:hover{background:var(--brand-dark)}
+form small{font-size:13px;color:var(--ink-3)}
+
+footer{border-top:1px solid var(--line);padding:32px 0;font-size:14px;color:var(--ink-3)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer a{color:var(--ink-3);text-decoration:none;margin-left:18px}footer a:hover{color:var(--ink)}
+
+/* ---------- responsive ---------- */
+@media (max-width:1000px){
+  .feat .wrap,.feat.flip .wrap{grid-template-columns:1fr;gap:40px}
+  .feat.flip .copy{order:0}
+  .faq .wrap,.contact .box{grid-template-columns:1fr;gap:40px}
+  .contact .box{padding:32px 24px}
+  .slack{position:static;width:auto;margin-top:12px}
+  .nav-links{display:none}
+}
+@media (max-width:760px){
+  .app{grid-template-columns:1fr;border-radius:16px}
+  .side{display:none}
+  .grid .hide-sm{display:none}
+  .prompt .go{display:none}
+  .prompt .txt{font-size:14px}
+  .meta-row{flex-direction:column;align-items:flex-start}
+  .main{padding:14px}
+  .stats{grid-template-columns:1fr}
+  .stat,.stat + .stat{padding:28px 0;border-left:0;border-bottom:1px solid var(--dark-3)}
+  .ways,.trust .wrap{grid-template-columns:1fr}
+  .inbox{grid-template-columns:1fr}
+  .tags{display:none}
+  .feat,.results,.ways-sec,.trust,.faq{padding:80px 0}
+  .feat + .feat{padding-top:0}
+  .ask{padding:88px 0}
+  form.askbox{flex-direction:column;border-radius:20px}
+  .askbox .btn{width:100%}
+  .panel{padding:16px;border-radius:18px}
+  .seg{grid-template-columns:1fr}
+  .nav-cta{display:none}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <nav aria-label="Ana menü">
+    <a class="brand" href="#top"><span class="logo"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6" stroke="#fff" stroke-width="2.6"/><path d="m15.5 15.5 5 5" stroke="#C8F25A" stroke-width="3" stroke-linecap="round"/></svg></span><span data-brand>Reachway</span></a>
+    <div class="nav-links">
+      <a href="#bul" data-i18n="nav.find">Bul</a>
+      <a href="#zenginlestir" data-i18n="nav.enrich">Zenginleştir</a>
+      <a href="#ulas" data-i18n="nav.engage">Ulaş</a>
+      <a href="#gelen-kutusu" data-i18n="nav.inbox">Gelen kutusu</a>
+      <a href="#yollar" data-i18n="nav.ways">Hizmet</a>
+    </div>
+    <div class="nav-right">
+      <div class="lang" role="group" aria-label="Dil / Language">
+        <button type="button" data-lang="tr" aria-pressed="true">TR</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+      <a class="btn btn-ink nav-cta" href="#iletisim" data-i18n="cta.demo">Demo ayarlayın</a>
+    </div>
+  </nav>
+</header>
+
+<main id="top">
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="wrap">
+    <h1 data-i18n="hero.title">Bir sonraki müşteriniz bu listede.</h1>
+    <p class="sub" data-i18n="hero.sub">Kime satmak istediğinizi yazın. Platform hedef pazarınızdaki şirketleri ve karar vericileri bulur, iletişim bilgilerini doğrular, her kişiye ayrı mesajı hazırlar. Cevaplar tek bir gelen kutusuna, toplantılar takviminize düşer.</p>
+    <div class="ctas">
+      <a class="btn btn-brand" href="#iletisim" data-i18n="cta.demo">Demo ayarlayın</a>
+      <a class="btn btn-line" href="#bul" data-i18n="hero.cta2">Platformu gezin</a>
+    </div>
+    <p class="fine" data-i18n="hero.fine">Kampanyalar istediğiniz dilde, Türkçe dahil.</p>
+
+    <div class="app" aria-label="Platform ekranından örnek">
+      <aside class="side" aria-hidden="true">
+        <div class="ws"><span class="logo"><svg width="12" height="12" viewBox="0 0 24 24" fill="none"><circle cx="10.5" cy="10.5" r="6" stroke="#fff" stroke-width="3"/><path d="m15.5 15.5 5 5" stroke="#C8F25A" stroke-width="3.4" stroke-linecap="round"/></svg></span><span data-brand>Reachway</span></div>
+        <div class="it on"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><span data-i18n="app.find">Bul</span></div>
+        <div class="it"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg><span data-i18n="app.contacts">Kişiler</span></div>
+        <div class="it"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m22 2-7 20-4-9-9-4Z"/></svg><span data-i18n="app.campaigns">Kampanyalar</span></div>
+        <div class="it"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg><span data-i18n="app.inbox">Gelen kutusu</span></div>
+        <div class="it"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 4 3 5-6"/></svg><span data-i18n="app.reports">Raporlar</span></div>
+        <div class="credits"><span data-i18n="app.list">Liste</span><b data-i18n="app.listname">TR + DE makine üreticileri</b></div>
+      </aside>
+      <div class="main">
+        <div class="prompt">
+          <span class="spark" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/></svg></span>
+          <span class="txt"><span id="typed"></span><span class="caret" aria-hidden="true"></span></span>
+          <span class="go" aria-hidden="true" data-i18n="app.go">Listeyi oluştur</span>
+        </div>
+        <div class="meta-row">
+          <div class="chips" id="filterChips" aria-hidden="true">
+            <span class="chip brand" data-i18n="app.c1">Türkiye, Almanya</span>
+            <span class="chip brand" data-i18n="app.c2">50–500 çalışan</span>
+            <span class="chip sig" data-i18n="app.c3">Son 6 ayda yeni satınalma müdürü</span>
+          </div>
+          <span><b id="foundCount">0</b> <span data-i18n="app.found">karar verici</span></span>
+        </div>
+        <div class="tbl-wrap">
+          <table class="grid">
+            <thead><tr><th data-i18n="app.th1">Kişi</th><th class="hide-sm" data-i18n="app.th2">Şirket</th><th data-i18n="app.th3">E-posta</th><th data-i18n="app.th4">Uygunluk</th></tr></thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+  <nav class="modules wrap" aria-label="Platform bölümleri">
+    <a href="#bul"><b data-i18n="nav.find">Bul</b><span data-i18n="mod.find">liste ve sinyaller</span></a>
+    <a href="#zenginlestir"><b data-i18n="nav.enrich">Zenginleştir</b><span data-i18n="mod.enrich">doğrulanmış veri</span></a>
+    <a href="#ulas"><b data-i18n="nav.engage">Ulaş</b><span data-i18n="mod.engage">e-posta ve LinkedIn</span></a>
+    <a href="#gelen-kutusu"><b data-i18n="nav.inbox">Gelen kutusu</b><span data-i18n="mod.inbox">cevaplar ve toplantılar</span></a>
+  </nav>
+</section>
+
+<!-- ================= FIND ================= -->
+<section id="bul" class="feat">
+  <div class="wrap">
+    <div class="copy">
+      <span class="step"><i>1</i><span data-i18n="find.step">Bul</span></span>
+      <h2 data-i18n="find.h">Listeyi filtrelerle uğraşarak değil, tarif ederek çıkarın.</h2>
+      <p class="lead" data-i18n="find.p">İdeal müşterinizi düz bir cümleyle anlatın; platform şirket ve kişi listesini saniyeler içinde hazırlar. İsterseniz çalışan sayısı, yatırım, kullanılan teknoloji gibi filtrelerle daraltırsınız.</p>
+      <ul class="points">
+        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4B3BFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><div><b data-i18n="find.p1t">Yapay zekâ ile sohbet ederek liste</b><span data-i18n="find.p1d">Strateji cümlenizi listeye çevirir; elle araştırma gerekmez.</span></div></li>
+        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4B3BFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h4l3-9 6 18 3-9h4"/></svg><div><b data-i18n="find.p2t">Satın alma sinyalleri</b><span data-i18n="find.p2d">Yeni yönetici ataması, işe alım ve teknoloji değişikliği yapan şirketleri doğru zamanda öne çıkarır.</span></div></li>
+        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4B3BFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M7 12h10M10 18h4"/></svg><div><b data-i18n="find.p3t">Ayrıntılı filtreler</b><span data-i18n="find.p3d">Ülke, sektör, çalışan sayısı, yatırım, teknoloji, unvan ve kıdem.</span></div></li>
+      </ul>
+    </div>
+    <div class="panel" aria-hidden="true">
+      <div class="card chat">
+        <div class="bubble u" data-i18n="find.m1">Türkiye, Hollanda ve Belçika'da, son bir yılda depo açan ya da büyüten lojistik firmalarında tesis müdürlerini bul.</div>
+        <div class="bubble a" data-i18n-html="find.m2"><b>212 şirket, 318 kişi</b> buldum. Son 90 günde işe alım ilanı veren 41 şirketi öne aldım. İletişim bilgilerini doğrulamamı ister misiniz?</div>
+      </div>
+      <div class="card sigcard">
+        <div class="hd" data-i18n="find.sigh">Sinyal: son 90 gün</div>
+        <div class="sigrow"><span class="co">Van Leeuwen Distributie<span>Tilburg, NL</span></span><span class="chip sig" data-i18n="find.s1">Yeni depo</span></div>
+        <div class="sigrow"><span class="co">Maes Logistics<span>Antwerpen, BE</span></span><span class="chip" data-i18n="find.s2">Tesis müdürü işe alıyor</span></div>
+        <div class="sigrow"><span class="co">Yıldız Lojistik<span>Mersin, TR</span></span><span class="chip" data-i18n="find.s4">Yeni antrepo</span></div>
+        <div class="sigrow"><span class="co">Brouwer Cold Chain<span>Venlo, NL</span></span><span class="chip" data-i18n="find.s3">Yeni operasyon direktörü</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ENRICH ================= -->
+<section id="zenginlestir" class="feat flip">
+  <div class="wrap">
+    <div class="copy">
+      <span class="step"><i>2</i><span data-i18n="enrich.step">Zenginleştir</span></span>
+      <h2 data-i18n="enrich.h">Kime yazdığınızı bilerek yazın.</h2>
+      <p class="lead" data-i18n="enrich.p">E-posta ve telefon 30'dan fazla veri sağlayıcısında sırayla aranır ve doğrulanır. Yapay zekâ kişi ve şirket hakkında internette araştırma yapar; her adayı ideal müşteri tanımınıza göre puanlar.</p>
+      <ul class="points">
+        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4B3BFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><b data-i18n="enrich.p1t">Doğrulanmış e-posta ve telefon</b><span data-i18n="enrich.p1d">Bir kaynakta bulunamayan bilgi, sıradaki kaynakta aranır.</span></div></li>
+        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4B3BFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg><div><b data-i18n="enrich.p2t">Yapay zekâ ile derin araştırma</b><span data-i18n="enrich.p2d">Haberler, yatırımlar, işe alımlar: mesajın ilk cümlesi için gereken bilgi, kaynaklarıyla.</span></div></li>
+        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4B3BFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V10M18 20V4M6 20v-4"/></svg><div><b data-i18n="enrich.p3t">Uygunluk puanı</b><span data-i18n="enrich.p3d">Her aday düşük, orta ya da yüksek; ekibiniz önce doğru kişilere yazar.</span></div></li>
+      </ul>
+    </div>
+    <div class="panel" aria-hidden="true">
+      <div class="card prof">
+        <div class="prof-top"><span class="av" style="background:#E8F1FB;color:#1D4E89">BD</span><div><b>Burak Demir</b><span data-i18n="enrich.role">Satınalma Müdürü, Demir Ambalaj</span></div><span class="score h" data-i18n="enrich.score">Yüksek uyum</span></div>
+        <dl class="kv">
+          <dt data-i18n="enrich.k1">E-posta</dt><dd><span class="mono">burak.demir@demirambalaj.com.tr</span><span class="ver"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></dd>
+          <dt data-i18n="enrich.k2">Telefon</dt><dd><span class="mono">+90 232 ··· ·· 41</span><span class="ver"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span></dd>
+          <dt data-i18n="enrich.k3">Şirket</dt><dd data-i18n="enrich.v3">240 çalışan, İzmir</dd>
+        </dl>
+        <div class="research">
+          <div class="hd"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/></svg><span data-i18n="enrich.rh">Yapay zekâ araştırması</span></div>
+          <ul>
+            <li data-i18n="enrich.r1">Şirket Atatürk OSB'de ikinci üretim hattını kuruyor.</li>
+            <li data-i18n="enrich.r2">Son 60 günde 3 üretim planlama pozisyonu için ilan verdi.</li>
+          </ul>
+          <small data-i18n="enrich.rs">2 kaynak: şirket haber sayfası, iş ilanları</small>
+        </div>
+      </div>
+      <div class="card waterfall">
+        <span data-i18n="enrich.wf">E-posta arandı:</span>
+        <span class="src">1</span><span class="src">2</span><span class="src">3</span><span class="src hit" data-i18n="enrich.wfhit">4, bulundu</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ENGAGE ================= -->
+<section id="ulas" class="feat">
+  <div class="wrap">
+    <div class="copy">
+      <span class="step"><i>3</i><span data-i18n="engage.step">Ulaş</span></span>
+      <h2 data-i18n="engage.h">Her alıcıya ayrı mesaj, yüzlerce alıcıya aynı anda.</h2>
+      <p class="lead" data-i18n="engage.p">E-posta ve LinkedIn adımlarını tek bir dizide birleştirin. Yapay zekâ her kişi için mesajı kişiselleştirir; alan adı ısıtma, mesajlarınızın spam klasörüne değil gelen kutusuna düşmesini sağlar.</p>
+      <ul class="points">
+        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4B3BFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h6"/></svg><div><b data-i18n="engage.p1t">Çok adımlı diziler</b><span data-i18n="engage.p1d">Bağlantı isteği, mesaj, gönderi beğenisi, bekleme ve koşullu adımlar.</span></div></li>
+        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4B3BFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><div><b data-i18n="engage.p2t">Hedef pazarın dilinde</b><span data-i18n="engage.p2d">Almanya'ya Almanca, Fransa'ya Fransızca, Türkiye'ye Türkçe.</span></div></li>
+        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4B3BFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><div><b data-i18n="engage.p3t">Teslimat koruması</b><span data-i18n="engage.p3d">Alan adı ısıtma ve gönderim itibarını koruyan ayarlar.</span></div></li>
+      </ul>
+    </div>
+    <div class="panel" aria-hidden="true">
+      <div class="card seq">
+        <div class="sq"><span class="ic li"><svg width="16" height="16" viewBox="0 0 24 24" fill="#0A66C2"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05C20.6 8.65 21 11.3 21 14.7V21h-4v-5.6c0-1.33-.03-3.05-1.86-3.05-1.86 0-2.14 1.45-2.14 2.95V21H9z"/></svg></span><div><b data-i18n="engage.s1">Bağlantı isteği gönder</b><span data-i18n="engage.s1d">Not olmadan</span></div><span class="day" data-i18n="engage.d1">Gün 1</span></div>
+        <div class="sq"><span class="ic em"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4B3BFF" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span><div><b data-i18n="engage.s2">E-posta: kişiye özel giriş</b><span data-i18n="engage.s2d">Yapay zekâ araştırmasından ilk cümle</span></div><span class="day" data-i18n="engage.d2">Gün 2</span></div>
+        <div class="sq"><span class="ic if"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9A5B00" stroke-width="2" stroke-linecap="round"><path d="M6 3v12M18 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM18 9a9 9 0 0 1-9 9"/></svg></span><div><b data-i18n="engage.s3">Bağlantı kabul edildi mi?</b><span data-i18n="engage.s3d">Evet ise LinkedIn mesajı, hayır ise e-posta</span></div><span class="day" data-i18n="engage.d3">Gün 5</span></div>
+        <div class="sq"><span class="ic wt"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4A5363" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><b data-i18n="engage.s4">3 gün bekle</b><span data-i18n="engage.s4d">Cevap gelirse dizi durur</span></div><span class="day" data-i18n="engage.d4">Gün 8</span></div>
+      </div>
+      <div class="card msg" lang="de">
+        <div class="hd"><span data-i18n="engage.to">Alıcı: Jonas Weber, Einkaufsleiter</span><span class="chip brand">Deutsch</span></div>
+        <p>Hallo Herr Weber,</p>
+        <p>ich habe gesehen, dass <span class="var">Weber Fördertechnik</span> gerade <span class="var">eine zweite Montagehalle in Ulm</span> baut. Wir fertigen Förderbänder in Bursa und liefern bereits an Kunden in Süddeutschland.</p>
+        <p>Hätten Sie nächste Woche 15 Minuten für ein kurzes Gespräch?</p>
+        <p>Viele Grüße<br>Can Arslan</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= INBOX ================= -->
+<section id="gelen-kutusu" class="feat flip">
+  <div class="wrap">
+    <div class="copy">
+      <span class="step"><i>4</i><span data-i18n="inbox.step">Gelen kutusu</span></span>
+      <h2 data-i18n="inbox.h">Hiçbir cevabı kaçırmayın.</h2>
+      <p class="lead" data-i18n="inbox.p">Tüm cevaplar tek bir gelen kutusunda. Yapay zekâ her cevabı niyetine göre etiketler ve yanıt taslağını hazırlar. Ekibiniz önce ilgilenenlere döner.</p>
+      <ul class="points">
+        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4B3BFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg><div><b data-i18n="inbox.p1t">Niyete göre etiketleme</b><span data-i18n="inbox.p1d">İlgileniyor, toplantı istiyor, şimdi değil, başkasına yönlendirdi.</span></div></li>
+        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4B3BFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><div><b data-i18n="inbox.p2t">Toplantıyı ayarlar</b><span data-i18n="inbox.p2d">İlgilenen kişiyle takviminizi paylaşarak görüşmeyi ayarlar.</span></div></li>
+        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#4B3BFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg><div><b data-i18n="inbox.p3t">Slack bildirimi ve CRM senkronu</b><span data-i18n="inbox.p3d">Olumlu cevap anında Slack'e düşer; kişi ve fırsat CRM'inize işlenir.</span></div></li>
+      </ul>
+    </div>
+    <div class="panel" aria-hidden="true">
+      <div class="card inbox">
+        <div class="tags">
+          <div class="t on"><span><span class="dot" style="background:var(--ok)"></span><span data-i18n="inbox.t1">İlgileniyor</span></span><i>36</i></div>
+          <div class="t"><span><span class="dot" style="background:var(--brand)"></span><span data-i18n="inbox.t2">Toplantı ayarlandı</span></span><i>21</i></div>
+          <div class="t"><span><span class="dot" style="background:#E0A100"></span><span data-i18n="inbox.t3">Şimdi değil</span></span><i>32</i></div>
+          <div class="t"><span><span class="dot" style="background:#6B9BD2"></span><span data-i18n="inbox.t4">Yönlendirdi</span></span><i>14</i></div>
+          <div class="t"><span><span class="dot" style="background:var(--ink-3)"></span><span data-i18n="inbox.t5">İlgilenmiyor</span></span><i>9</i></div>
+        </div>
+        <div class="thread">
+          <div class="from"><span class="av" style="background:#FDE7D3;color:#9A3F00">SK</span><div><b>Selin Koç</b> <span style="color:var(--ink-3)">Yıldız Lojistik</span></div><span class="chip" style="background:var(--ok-soft);border-color:#BFE7D0;color:var(--ok)" data-i18n="inbox.tag">Toplantı istiyor</span></div>
+          <div class="q" lang="tr">Merhaba, ulaştığınız için teşekkürler. Mersin'deki yeni antrepo için bu çeyrekte raf tedarikçilerini değerlendiriyoruz. Perşembe öğleden sonra konuşabilir miyiz?</div>
+          <div class="draft">
+            <div class="hd"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/></svg><span data-i18n="inbox.dh">Yapay zekâ taslağı</span></div>
+            <span lang="tr">Merhaba Selin Hanım, memnuniyetle. Perşembe için 14:00, 15:00 ya da 16:00 uygun; seçtiğiniz saate davetiyeyi hemen gönderiyorum.</span>
+            <div class="acts"><span class="mini dark" data-i18n="inbox.send">Gönder</span><span class="mini" data-i18n="inbox.edit">Düzenle</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="card slack">
+        <span class="sq2"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/></svg></span>
+        <div><b>#satis-firsatlari</b><span data-i18n="inbox.slack">Selin Koç (Yıldız Lojistik) toplantı istiyor.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= RESULTS ================= -->
+<section id="sonuclar" class="results">
+  <div class="wrap">
+    <h2 data-i18n="res.h">İnsan gibi yazan mesajlar cevap alır.</h2>
+    <p class="lead" data-i18n="res.p">Avrupa merkezli bir İK yazılımı şirketi, satış geliştirme ekibinin kampanyalarını platforma taşıdıktan sonra:</p>
+    <div class="stats">
+      <div class="stat"><div class="big"><em>%45</em></div><div class="was" data-i18n="res.w1">önce %10</div><p data-i18n="res.d1">Cevap oranı, mesajlar platformla kişiselleştirildikten sonra.</p></div>
+      <div class="stat"><div class="big"><em>%8</em></div><div class="was" data-i18n="res.w2">önce %4</div><p data-i18n="res.d2">Kampanyaların dokunduğu fırsatlarda satışa dönüşme oranı.</p></div>
+      <div class="stat"><div class="big" data-i18n-html="res.b3"><em>3–4</em> saat</div><div class="was" data-i18n="res.w3">her gün, her SDR için</div><p data-i18n="res.d3">Araştırma ve veri girişini otomasyona bırakarak kazanılan zaman.</p></div>
+    </div>
+    <p class="src" data-i18n="res.src">Şirketin adını ve ayrıntıları görüşmede paylaşıyoruz.</p>
+  </div>
+</section>
+
+<!-- ================= TWO WAYS ================= -->
+<section id="yollar" class="ways-sec">
+  <div class="wrap">
+    <div class="head">
+      <h2 data-i18n="ways.h">Platformu ekibiniz kullansın ya da kampanyayı biz yürütelim.</h2>
+      <p class="lead" data-i18n="ways.p">İkisinde de aynı platform çalışır. Fark, kampanyayı kimin yönettiğidir.</p>
+    </div>
+    <div class="ways">
+      <div class="way">
+        <span class="chip brand tag" data-i18n="ways.a.k">Platform</span>
+        <h3 data-i18n="ways.a.h">Ekibiniz kullanır, biz kurar ve öğretiriz.</h3>
+        <p data-i18n="ways.a.p">Satış ekibi olan ve prospecting'i kendi yürütmek isteyen şirketler için.</p>
+        <ul>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4B3BFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="ways.a.l1">Platformun tüm modülleri: bul, zenginleştir, ulaş, gelen kutusu</span></li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4B3BFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="ways.a.l2">Kurulum, CRM bağlantısı ve ekibinize Türkçe eğitim</span></li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4B3BFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="ways.a.l3">Global standartta satış operasyonu danışmanlığı</span></li>
+        </ul>
+        <a class="btn btn-line" href="#iletisim" data-i18n="cta.demo">Demo ayarlayın</a>
+      </div>
+      <div class="way dark">
+        <span class="chip sig tag" data-i18n="ways.b.k">Yönetilen hizmet</span>
+        <h3 data-i18n="ways.b.h">Kampanyayı biz yürütürüz, siz toplantılara girersiniz.</h3>
+        <p data-i18n="ways.b.p">Yeni müşteri adayı bulmaya ekibinden vakit ayıramayan şirketler için.</p>
+        <ul>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C8F25A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="ways.b.l1">Hedef liste, mesajlar ve gönderim</span></li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C8F25A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="ways.b.l2">Her cevaba aynı iş günü yanıt, toplantı ayarlama, CRM kaydı</span></li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C8F25A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="ways.b.l3">Size atanmış bir kampanya yöneticisi ve aylık değerlendirme</span></li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C8F25A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="ways.b.l4">Platform kullanımı dahil</span></li>
+        </ul>
+        <a class="btn btn-light" href="#iletisim" data-i18n="cta.talk">Görüşme ayarlayın</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TRUST ================= -->
+<section class="trust">
+  <div class="wrap">
+    <div class="tcard">
+      <h3 data-i18n="trust.h1">Kullandığınız araçlarla senkron.</h3>
+      <p data-i18n="trust.p1">Kişiler, şirketler ve fırsatlar CRM'inize anlık işlenir; kimse veriyi elle taşımaz.</p>
+      <div class="logos"><span>HubSpot</span><span>Salesforce</span><span>Pipedrive</span><span>Zoho</span><span>Microsoft Dynamics</span><span>Slack</span></div>
+    </div>
+    <div class="tcard">
+      <h3 data-i18n="trust.h2">Kurumsal standartta güvenlik.</h3>
+      <p data-i18n="trust.p2">Platform uluslararası güvenlik ve veri koruma standartlarına göre sertifikalıdır.</p>
+      <div class="badges">
+        <div class="badge"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0F7B4B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg><div>GDPR<span data-i18n="trust.b1">uyumlu</span></div></div>
+        <div class="badge"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0F7B4B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><div>ISO 27001<span data-i18n="trust.b2">uyumlu</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ASK ================= -->
+<section class="ask">
+  <div class="wrap">
+    <h2 data-i18n="ask.h">Kime satmak istiyorsunuz?</h2>
+    <p class="lead" data-i18n="ask.p">Bir cümleyle yazın. Görüşmede o listeyi platformda birlikte, canlı olarak çıkaralım.</p>
+    <form class="askbox" id="askForm" action="#iletisim">
+      <label for="askInput" data-i18n="ask.label">Hedef müşteriniz</label>
+      <input id="askInput" type="text" autocomplete="off" data-i18n-ph="ask.ph" placeholder="Örn. Almanya'da 50–500 çalışanlı makine üreticilerinde satınalma müdürleri">
+      <button class="btn btn-ink" type="submit" data-i18n="ask.btn">Listeyi birlikte çıkaralım</button>
+    </form>
+    <div class="ex">
+      <button type="button" data-ex="ask.e1">Hollanda'daki gıda perakende zincirleri</button>
+      <button type="button" data-ex="ask.e2">İngiltere'deki inşaat malzemesi distribütörleri</button>
+      <button type="button" data-ex="ask.e3">Fransa'daki otomotiv yan sanayi tedarikçileri</button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section id="sss" class="faq">
+  <div class="wrap">
+    <div>
+      <h2 data-i18n="faq.h">Sık sorulanlar</h2>
+      <p class="lead" data-i18n="faq.p">Burada olmayan sorunuzu demoda sorun.</p>
+    </div>
+    <div>
+      <details><summary><span data-i18n="faq.q1">Hepsi bir arada satış platformu ne demek?</span><span class="pm" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary><p data-i18n="faq.a1">Müşteri adayı bulma, iletişim bilgisi doğrulama, e-posta ve LinkedIn kampanyaları ve cevap yönetimi tek bir yerde. Liste bir araçta, veri bir başkasında, gönderim üçüncüsünde durmaz.</p></details>
+      <details><summary><span data-i18n="faq.q2">Ayrı ayrı araçlar yerine neden tek platform?</span><span class="pm" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary><p data-i18n="faq.a2">Araçlar arasında veri taşımak zaman alır ve hata üretir. Tek platformda liste, mesaj ve cevap aynı kişi kaydına bağlıdır; CRM'e de oradan tek seferde gider.</p></details>
+      <details><summary><span data-i18n="faq.q3">Platformu kendimiz mi kullanacağız, siz mi yürüteceksiniz?</span><span class="pm" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary><p data-i18n="faq.a3">İkisi de mümkün. Platformu ekibiniz kullanabilir; kurulum, eğitim ve danışmanlık bizden. Ya da yönetilen hizmetle kampanyayı baştan sona biz yürütürüz, ekibiniz yalnızca toplantılara girer.</p></details>
+      <details><summary><span data-i18n="faq.q4">Bir SDR işe almaktan farkı ne?</span><span class="pm" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary><p data-i18n="faq.a4">Bir SDR'ın şirkete aylık toplam maliyeti 120–150 bin TL civarında; işe alım, eğitim ve yönetimi de sizde. Platform mevcut ekibinizin araştırma ve veri işini otomatikleştirir; yönetilen hizmette ise bu işi deneyimli bir ekip yürütür.</p></details>
+      <details><summary><span data-i18n="faq.q5">Hangi dillerde kampanya yürütebiliriz?</span><span class="pm" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary><p data-i18n="faq.a5">İstediğiniz dilde, Türkçe dahil.</p></details>
+      <details><summary><span data-i18n="faq.q6">Hangi CRM'lerle çalışıyor?</span><span class="pm" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary><p data-i18n="faq.a6">HubSpot, Salesforce, Pipedrive, Zoho ve Microsoft Dynamics ile doğrudan entegre çalışır. Farklı bir CRM kullanıyorsanız demoda bakalım.</p></details>
+      <details><summary><span data-i18n="faq.q7">Fiyat ne kadar?</span><span class="pm" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary><p data-i18n="faq.a7">Kullanıcı sayısına, hacme ve platformu mu yoksa yönetilen hizmeti mi seçtiğinize göre değişir. Demoda ihtiyacınızı konuşur, size özel teklif hazırlarız.</p></details>
+      <details><summary><span data-i18n="faq.q8">Güvenli mi?</span><span class="pm" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span></summary><p data-i18n="faq.a8">Platform GDPR ve ISO 27001 uyumludur. KVKK kapsamındaki yükümlülükleri sözleşmede birlikte netleştiririz.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section id="iletisim" class="contact">
+  <div class="wrap">
+    <div class="box">
+      <div>
+        <h2 data-i18n="con.h">30 dakikalık demo ayarlayın.</h2>
+        <p class="lead" data-i18n="con.p">Hedef pazarınızı dinler, platformu sizin hedefinizle canlı gösterir, size hangi yolun uyduğunu konuşuruz.</p>
+      </div>
+      <form name="demo" method="POST" action="/tesekkurler.html" data-netlify="true" netlify-honeypot="bot-field">
+        <input type="hidden" name="form-name" value="demo">
+        <div class="field"><label for="ad" data-i18n="form.name">Adınız</label><input id="ad" name="name" type="text" autocomplete="name" required></div>
+        <div class="field"><label for="eposta" data-i18n="form.email">İş e-postanız</label><input id="eposta" name="email" type="email" autocomplete="email" required></div>
+        <div class="field"><label for="sirket" data-i18n="form.company">Şirketiniz</label><input id="sirket" name="company" type="text" autocomplete="organization"></div>
+        <fieldset class="field"><legend data-i18n="form.way">İlgilendiğiniz</legend>
+          <div class="seg">
+            <label><input type="radio" name="interest" value="platform"><span data-i18n="form.w1">Platform</span></label>
+            <label><input type="radio" name="interest" value="service"><span data-i18n="form.w2">Yönetilen hizmet</span></label>
+            <label><input type="radio" name="interest" value="unsure" checked><span data-i18n="form.w3">Emin değilim</span></label>
+          </div>
+        </fieldset>
+        <div class="field"><label for="mesaj" data-i18n="form.msg">Kime satmak istiyorsunuz?</label><textarea id="mesaj" name="message"></textarea></div>
+        <p hidden><label>Boş bırakın <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+        <button type="submit" data-i18n="form.send">Demo talebini gönderin</button>
+        <small data-i18n="form.note">Bir iş günü içinde dönüş yapıyoruz.</small>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="year"></span> <span data-brand>Reachway</span></span>
+    <span>reachway.ai</span>
+  </div>
+</footer>
+
+<script>
+// ===== Marka adı: tek yerden değiştirin =====
+const BRAND = "Reachway";
+
+const EN = {
+  "nav.find":"Find","nav.enrich":"Enrich","nav.engage":"Engage","nav.inbox":"Inbox","nav.ways":"Service",
+  "cta.demo":"Book a demo","cta.talk":"Book a call",
+  "hero.title":"Your next customer is on this list.",
+  "hero.sub":"Write who you want to sell to. The platform finds the companies and decision-makers in your target market, verifies their contact details and drafts a separate message for each person. Replies land in one inbox, meetings in your calendar.",
+  "hero.cta2":"Explore the platform","hero.fine":"Campaigns in any language, Turkish included.",
+  "app.find":"Find","app.contacts":"Contacts","app.campaigns":"Campaigns","app.inbox":"Inbox","app.reports":"Reports",
+  "app.list":"List","app.listname":"TR + DE machinery makers","app.go":"Build list",
+  "app.c1":"Türkiye, Germany","app.c2":"50–500 employees","app.c3":"New procurement head in last 6 months",
+  "app.found":"decision-makers","app.th1":"Person","app.th2":"Company","app.th3":"Email","app.th4":"Fit",
+  "mod.find":"lists and signals","mod.enrich":"verified data","mod.engage":"email and LinkedIn","mod.inbox":"replies and meetings",
+  "find.step":"Find","find.h":"Build the list by describing it, not by wrestling with filters.",
+  "find.p":"Describe your ideal customer in a plain sentence; the platform builds the list of companies and people in seconds. Narrow it down with filters such as headcount, funding or technology if you like.",
+  "find.p1t":"Build lists by chatting with AI","find.p1d":"Turns your strategy into a list, with no manual research.",
+  "find.p2t":"Buying signals","find.p2d":"Surfaces companies with new leadership, hiring or technology changes at the right time.",
+  "find.p3t":"Detailed filters","find.p3d":"Country, sector, headcount, funding, technology, title and seniority.",
+  "find.m1":"Find facility managers at logistics companies in Türkiye, the Netherlands and Belgium that opened or expanded a warehouse in the last year.",
+  "find.m2":"Found <b>212 companies, 318 people</b>. I moved the 41 companies that posted job ads in the last 90 days to the top. Shall I verify their contact details?",
+  "find.sigh":"Signal: last 90 days","find.s1":"New warehouse","find.s2":"Hiring a facility manager","find.s3":"New operations director","find.s4":"New bonded warehouse",
+  "enrich.step":"Enrich","enrich.h":"Know who you're writing to before you write.",
+  "enrich.p":"Email and phone are searched across more than 30 data providers in turn and verified. AI researches the person and company on the web and scores each prospect against your ideal customer definition.",
+  "enrich.p1t":"Verified email and phone","enrich.p1d":"What one source can't find, the next one is asked for.",
+  "enrich.p2t":"AI deep research","enrich.p2d":"News, funding, hiring: the information your first line needs, with sources.",
+  "enrich.p3t":"Fit score","enrich.p3d":"Every prospect is low, medium or high, so your team writes to the right people first.",
+  "enrich.role":"Procurement Manager, Demir Ambalaj","enrich.score":"High fit",
+  "enrich.k1":"Email","enrich.k2":"Phone","enrich.k3":"Company","enrich.v3":"240 employees, İzmir",
+  "enrich.rh":"AI research","enrich.r1":"The company is setting up a second production line in the Atatürk Organised Industrial Zone.","enrich.r2":"Posted ads for 3 production planning roles in the last 60 days.",
+  "enrich.rs":"2 sources: company news page, job ads","enrich.wf":"Email searched:","enrich.wfhit":"4, found",
+  "engage.step":"Engage","engage.h":"A separate message for each recipient, hundreds of recipients at once.",
+  "engage.p":"Combine email and LinkedIn steps in one sequence. AI personalises the message for each person; domain warm-up makes sure your messages land in the inbox, not in spam.",
+  "engage.p1t":"Multi-step sequences","engage.p1d":"Connection requests, messages, post likes, waits and conditional steps.",
+  "engage.p2t":"In your target market's language","engage.p2d":"German for Germany, French for France, Turkish for Türkiye.",
+  "engage.p3t":"Deliverability protection","engage.p3d":"Domain warm-up and settings that protect sender reputation.",
+  "engage.s1":"Send connection request","engage.s1d":"Without a note","engage.d1":"Day 1",
+  "engage.s2":"Email: personal opener","engage.s2d":"First line from the AI research","engage.d2":"Day 2",
+  "engage.s3":"Connection accepted?","engage.s3d":"If yes, LinkedIn message; if no, email","engage.d3":"Day 5",
+  "engage.s4":"Wait 3 days","engage.s4d":"Sequence stops if they reply","engage.d4":"Day 8",
+  "engage.to":"To: Jonas Weber, Einkaufsleiter",
+  "inbox.step":"Inbox","inbox.h":"Never miss a reply again.",
+  "inbox.p":"Every reply in one inbox. AI tags each reply by intent and drafts a response. Your team gets back to the interested ones first.",
+  "inbox.p1t":"Tagging by intent","inbox.p1d":"Interested, wants a meeting, not now, referred someone else.",
+  "inbox.p2t":"Books the meeting","inbox.p2d":"Books the call with the interested person by sharing your calendar.",
+  "inbox.p3t":"Slack alerts and CRM sync","inbox.p3d":"A positive reply lands in Slack instantly; the contact and opportunity are written to your CRM.",
+  "inbox.t1":"Interested","inbox.t2":"Meeting booked","inbox.t3":"Not now","inbox.t4":"Referred","inbox.t5":"Not interested",
+  "inbox.tag":"Wants a meeting","inbox.dh":"AI draft","inbox.send":"Send","inbox.edit":"Edit",
+  "inbox.slack":"Selin Koç (Yıldız Lojistik) wants a meeting.",
+  "res.h":"Messages that sound human get replies.",
+  "res.p":"A Europe-based HR software company, after moving its sales development team's campaigns onto the platform:",
+  "res.w1":"was 10%","res.d1":"Reply rate, once messages were personalised with the platform.",
+  "res.w2":"was 4%","res.d2":"Conversion rate on opportunities touched by the campaigns.",
+  "res.b3":"<em>3–4</em> hrs","res.w3":"every day, per SDR","res.d3":"Time saved by handing research and data entry to automation.",
+  "res.src":"We share the company's name and the details on the call.",
+  "ways.h":"Your team uses the platform, or we run the campaign.",
+  "ways.p":"Both run on the same platform. The difference is who manages the campaign.",
+  "ways.a.k":"Platform","ways.a.h":"Your team uses it; we set it up and teach it.",
+  "ways.a.p":"For companies with a sales team that wants to run prospecting itself.",
+  "ways.a.l1":"Every module of the platform: find, enrich, engage, inbox",
+  "ways.a.l2":"Setup, CRM connection and training for your team in Turkish",
+  "ways.a.l3":"Sales operations advice at global standard",
+  "ways.b.k":"Managed service","ways.b.h":"We run the campaign; you take the meetings.",
+  "ways.b.p":"For companies whose team can't spare time to find new prospects.",
+  "ways.b.l1":"Target list, messages and sending",
+  "ways.b.l2":"Same-day answers to every reply, meeting booking, CRM logging",
+  "ways.b.l3":"A campaign manager assigned to you, and a monthly review",
+  "ways.b.l4":"Platform use included",
+  "trust.h1":"In sync with the tools you use.","trust.p1":"Contacts, companies and opportunities are written to your CRM in real time; nobody moves data by hand.",
+  "trust.h2":"Enterprise-grade security.","trust.p2":"The platform is certified to international security and data protection standards.",
+  "trust.b1":"compliant","trust.b2":"compliant",
+  "ask.h":"Who do you want to sell to?","ask.p":"Write it in one sentence. On the call we'll build that list together, live in the platform.",
+  "ask.label":"Your target customer","ask.ph":"E.g. procurement managers at German machinery makers with 50–500 staff","ask.btn":"Let's build the list together",
+  "ask.e1":"Grocery retail chains in the Netherlands","ask.e2":"Building materials distributors in the UK","ask.e3":"Automotive parts suppliers in France",
+  "faq.h":"Common questions","faq.p":"Anything not here, ask us in the demo.",
+  "faq.q1":"What is an all-in-one sales platform?","faq.a1":"Finding prospects, verifying contact details, email and LinkedIn campaigns and reply management, all in one place. The list doesn't sit in one tool, the data in another and the sending in a third.",
+  "faq.q2":"Why one platform instead of separate tools?","faq.a2":"Moving data between tools takes time and creates errors. In one platform the list, the message and the reply are tied to the same contact record, and go to your CRM from there in one step.",
+  "faq.q3":"Will we use the platform ourselves, or will you run it?","faq.a3":"Either. Your team can use the platform, with setup, training and advice from us. Or with the managed service we run the campaign end to end and your team only takes the meetings.",
+  "faq.q4":"How is it different from hiring an SDR?","faq.a4":"An SDR's total monthly cost to a company is around 120–150k TL, and hiring, training and management sit with you. The platform automates the research and data work of your existing team; with the managed service, an experienced team does the work.",
+  "faq.q5":"Which languages can we run campaigns in?","faq.a5":"Any language you need, Turkish included.",
+  "faq.q6":"Which CRMs does it work with?","faq.a6":"It integrates directly with HubSpot, Salesforce, Pipedrive, Zoho and Microsoft Dynamics. Using something else? Let's look at it in the demo.",
+  "faq.q7":"How much does it cost?","faq.a7":"It depends on the number of users, the volume, and whether you choose the platform or the managed service. We discuss your needs in the demo and prepare a quote for you.",
+  "faq.q8":"Is it secure?","faq.a8":"The platform is GDPR and ISO 27001 compliant. We clarify obligations under KVKK together in the contract.",
+  "con.h":"Book a 30-minute demo.","con.p":"We listen to your target market, show the platform live with your goal, and talk about which way fits you.",
+  "con.cal":"Pick a time",
+  "form.name":"Your name","form.email":"Work email","form.company":"Company","form.way":"Interested in",
+  "form.w1":"Platform","form.w2":"Managed service","form.w3":"Not sure",
+  "form.msg":"Who do you want to sell to?","form.send":"Send demo request","form.note":"We get back to you within one working day.",
+  "foot.privacy":"Privacy","foot.kvkk":"Data protection notice","foot.terms":"Terms of use"
+};
+
+/* ---- i18n ---- */
+const TR = {}, TRH = {}, TRPH = {}, TREX = {};
+document.querySelectorAll('[data-i18n]').forEach(el => TR[el.dataset.i18n] = el.textContent);
+document.querySelectorAll('[data-i18n-html]').forEach(el => TRH[el.dataset.i18nHtml] = el.innerHTML);
+document.querySelectorAll('[data-i18n-ph]').forEach(el => TRPH[el.dataset.i18nPh] = el.placeholder);
+document.querySelectorAll('[data-ex]').forEach(el => TREX[el.dataset.ex] = el.textContent);
+let LANG = 'tr';
+function setLang(lang){
+  LANG = lang;
+  const en = lang === 'en';
+  document.querySelectorAll('[data-i18n]').forEach(el => { const k = el.dataset.i18n; el.textContent = en && EN[k] !== undefined ? EN[k] : TR[k]; });
+  document.querySelectorAll('[data-i18n-html]').forEach(el => { const k = el.dataset.i18nHtml; el.innerHTML = en && EN[k] !== undefined ? EN[k] : TRH[k]; });
+  document.querySelectorAll('[data-i18n-ph]').forEach(el => { const k = el.dataset.i18nPh; el.placeholder = en && EN[k] ? EN[k] : TRPH[k]; });
+  document.querySelectorAll('[data-ex]').forEach(el => { const k = el.dataset.ex; el.textContent = en && EN[k] ? EN[k] : TREX[k]; });
+  document.documentElement.lang = lang;
+  document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+  document.title = BRAND + (en ? ' — AI-powered B2B sales platform' : ' — Yapay zekâ ile çalışan B2B satış platformu');
+  try { localStorage.setItem('lang', lang); } catch(e){}
+  runHero(true);
+}
+document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
+document.querySelectorAll('[data-brand]').forEach(el => el.textContent = BRAND);
+document.getElementById('year').textContent = new Date().getFullYear();
+
+/* ---- hero demo: one orchestrated sequence ---- */
+const PROMPT = {
+  tr: "Türkiye ve Almanya'da 50–500 çalışanlı makine üreticilerinde, son 6 ayda göreve başlayan satınalma müdürleri",
+  en: "Procurement heads at machinery makers in Türkiye and Germany with 50–500 staff, who started in the last 6 months"
+};
+const PEOPLE = [
+  {i:"JW", bg:"#E8F1FB", fg:"#1D4E89", n:"Jonas Weber", r:{tr:"Satınalma Müdürü",en:"Head of Procurement"}, c:"Weber Fördertechnik", e:"j.weber@weber-foerder.de", s:"h"},
+  {i:"MA", bg:"#FDE7D3", fg:"#9A3F00", n:"Mert Aydın", r:{tr:"Satınalma Müdürü",en:"Procurement Manager"}, c:"Aydınlar Makina, Bursa", e:"mert.aydin@aydinlarmakina.com.tr", s:"h"},
+  {i:"AB", bg:"#EEECFF", fg:"#3626E0", n:"Anna Braun", r:{tr:"Stratejik Satınalma",en:"Strategic Sourcing Lead"}, c:"Braun Präzision", e:"a.braun@braun-praezision.de", s:"m"},
+  {i:"EŞ", bg:"#E3F6EC", fg:"#0F7B4B", n:"Elif Şahin", r:{tr:"Tedarik Zinciri Direktörü",en:"Supply Chain Director"}, c:"Şahin Pres Teknik, Kocaeli", e:"elif.sahin@sahinpres.com.tr", s:"h"}
+];
+const L = {
+  tr:{finding:"Aranıyor", high:"Yüksek", mid:"Orta"},
+  en:{finding:"Finding", high:"High", mid:"Medium"}
+};
+const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+let timers = [];
+function clearTimers(){ timers.forEach(clearTimeout); timers = []; }
+function later(fn, ms){ timers.push(setTimeout(fn, ms)); }
+function rowHTML(p, lang, verified){
+  const l = L[lang];
+  const email = verified
+    ? `<span class="mono">${p.e}</span> <span class="ver" aria-label="verified"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>`
+    : `<span class="finding">${l.finding}<span class="dots"></span></span>`;
+  const score = verified ? `<span class="score ${p.s}">${p.s==='h'?l.high:l.mid}</span>` : `<span class="finding">–</span>`;
+  return `<td><div class="person"><span class="av" style="background:${p.bg};color:${p.fg}">${p.i}</span><div><b>${p.n}</b><span>${p.r[lang]}</span></div></div></td><td class="hide-sm">${p.c}</td><td>${email}</td><td>${score}</td>`;
+}
+function runHero(instant){
+  clearTimers();
+  const typed = document.getElementById('typed'), rows = document.getElementById('rows'), count = document.getElementById('foundCount');
+  const text = PROMPT[LANG];
+  rows.innerHTML = '';
+  if (reduce || instant) {
+    typed.textContent = text;
+    PEOPLE.forEach(p => { const tr = document.createElement('tr'); tr.innerHTML = rowHTML(p, LANG, true); rows.appendChild(tr); });
+    count.textContent = '318';
+    return;
+  }
+  typed.textContent = ''; count.textContent = '0';
+  let i = 0;
+  const type = () => { typed.textContent = text.slice(0, ++i); if (i < text.length) later(type, 22); else later(fill, 450); };
+  const fill = () => {
+    PEOPLE.forEach((p, k) => {
+      later(() => {
+        const tr = document.createElement('tr'); tr.className = 'row-in'; tr.innerHTML = rowHTML(p, LANG, false); rows.appendChild(tr);
+        count.textContent = String(Math.round(318 * (k + 1) / PEOPLE.length));
+        later(() => { tr.innerHTML = rowHTML(p, LANG, true); }, 900);
+      }, k * 380);
+    });
+  };
+  later(type, 500);
+}
+
+/* ---- closing ask box -> contact form ---- */
+const askInput = document.getElementById('askInput');
+document.querySelectorAll('[data-ex]').forEach(b => b.addEventListener('click', () => { askInput.value = b.textContent; askInput.focus(); }));
+document.getElementById('askForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const v = askInput.value.trim();
+  const msg = document.getElementById('mesaj');
+  if (v) msg.value = v;
+  document.getElementById('iletisim').scrollIntoView({behavior: reduce ? 'auto' : 'smooth'});
+  setTimeout(() => document.getElementById('ad').focus({preventScroll:true}), reduce ? 0 : 600);
+});
+
+/* ---- start ---- */
+let initial = 'tr';
+const q = new URLSearchParams(location.search).get('lang');
+if (q === 'en' || q === 'tr') initial = q;
+else { try { if (localStorage.getItem('lang') === 'en') initial = 'en'; } catch(e){} }
+if (initial === 'en') setLang('en'); else runHero(false);
+</script>
+</body>
+</html>
